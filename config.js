@@ -2,13 +2,6 @@
  * ============================================================================
  *  CẤU HÌNH THIỆP GIÁNG SINH — CHỈ CẦN CHỈNH CÁC BIẾN CONST DƯỚI ĐÂY
  * ============================================================================
- *  Mẹo nhỏ:
- *  - Đặt file ảnh kỷ niệm vào thư mục ./assets/ rồi đổi tên trong GIRLFRIEND_PHOTOS
- *    hoặc dán trực tiếp link ảnh online (https://...).
- *  - Đặt file nhạc MP3 vào thư mục gốc hoặc ./assets/ rồi điền vào MUSIC_URL
- *    hoặc dán link MP3 online. Nếu để trống "", trang sẽ tự động phát hộp nhạc
- *    Giáng Sinh êm dịu tích hợp sẵn!
- * ============================================================================
  */
 
 // 1. LINK NHẠC NỀN (Không hardcode — chỉ cần đổi 2 biến const này)
@@ -16,25 +9,16 @@ const MUSIC_URL = "./music-background.mp3";
 const MUSIC_TITLE = "Giai Điệu Giáng Sinh An Lành";
 
 // 2. ẢNH KỶ NIỆM (Thay bằng đường dẫn file nội bộ hoặc link ảnh của bạn)
-//    - Ảnh đầu tiên [0] cũng tự động được kẹp ghim trên lá thư trang 1 & hộp quà cuối!
-//    - Có thể thêm bao nhiêu ảnh tùy thích vào danh sách dưới đây.
-const GIRLFRIEND_PHOTOS = [
+const PHOTOS = [
   {
-    src: "./assets/em-yeu.jpg",
-    caption: "Một khoảnh khắc siêu chill & rạng rỡ ✨",
+    src: "./assets/tam-noel.jpg",
+    caption: "Giáng Sinh thật vui & rạng rỡ nhé Tâm ✨",
     date: "24 • 12 • 2026",
-    note: "Bức ảnh này nhìn vừa bình yên vừa sáng bừng cả khung hình luôn đó!"
+    note: "Chúc Tâm luôn có thật nhiều khoảnh khắc bình yên và vui vẻ như thế này!"
   }
-  // Muốn thêm ảnh nữa chỉ cần bỏ comment đoạn dưới và đổi tên file:
-  // ,{
-  //   src: "./assets/anh-2.jpg",
-  //   caption: "Lưu giữ thêm thật nhiều kỷ niệm vui nhé 🎄",
-  //   date: "Mùa Đông 2026",
-  //   note: "Chúc em lúc nào cũng giữ được nguồn năng lượng tích cực như thế này!"
-  // }
 ];
 
-// 3. ẢNH MINH HỌA CÁC THẺ (Có sẵn trong ./assets/, bạn cũng có thể thay nếu muốn)
+// 3. ẢNH MINH HỌA CÁC THẺ
 const CARD_ARTWORKS = {
   snowman: "./assets/snowman.svg",
   santaReindeer: "./assets/santa-reindeer.jpg",
@@ -42,56 +26,56 @@ const CARD_ARTWORKS = {
 };
 
 // 4. THÔNG TIN NGƯỜI GỬI & NGƯỜI NHẬN
-const SENDER_NAME = "Anh";
-const RECEIVER_NAME = "Em";
-const HOLIDAY_TAG = "Đêm Giáng Sinh 2026";
-const TOP_BADGE_TEXT = "Gửi tặng em";
-const FOOTER_SIGNATURE = "Chúc bình an • Giáng Sinh 2026";
+const SENDER_NAME = "Tớ";
+const RECEIVER_NAME = "Tâm";
+const HOLIDAY_TAG = "Giáng Sinh 2026";
+const TOP_BADGE_TEXT = "Gửi tặng Tâm";
+const FOOTER_SIGNATURE = "Chúc Tâm Giáng Sinh an lành • 2026";
 
 // 5. NỘI DUNG BỨC THƯ Ở TRANG 01 (HIỆN RA KHI ẤN CON DẤU SÁP MỞ THƯ)
 const LETTER_CONTENT = {
-  envelopeTo: "Gửi Em 🎄",
-  envelopeSubtitle: "Giáng Sinh An Lành & Thật Nhiều Niềm Vui",
+  envelopeTo: "Thiệp Giáng Sinh Gửi Tâm 🎄",
+  envelopeSubtitle: "Chúc Cậu Mùa Lễ Hội An Lành & Thật Nhiều Niềm Vui",
   stampLocation: "BẮC CỰC • 24.12",
   sealHint: "Chạm con dấu để mở thư",
-  greeting: "Gửi người bạn nhỏ đáng quý,",
+  greeting: "Chào Tâm nhé,",
   paragraphs: [
-    "Lại một mùa Giáng Sinh nữa gõ cửa rồi. Ngoài kia gió đông bắt đầu se lạnh, nên anh làm chiếc thiệp nhỏ này gửi tới em chút không khí Noel thật vui và ấm áp.",
-    "Cảm ơn em vì thời gian qua đã luôn là một người bạn cực kỳ dễ mến, vui tính và mang lại thật nhiều năng lượng tích cực mỗi khi trò chuyện cùng nhau.",
-    "Chúc em một mùa lễ hội bình an, luôn giữ được nụ cười tươi tắn, ăn thật ngon, ngủ thật sâu và gặp toàn những điều may mắn, dễ thương trong năm mới nhé!"
+    "Lại một mùa Giáng Sinh nữa đến rồi! Ngoài trời gió đông cũng bắt đầu se lạnh, tớ làm chiếc thiệp nhỏ này để gửi tới cậu một chút không khí Noel thật vui vẻ và ấm áp.",
+    "Chúc Tâm một mùa Giáng Sinh thật bình an, luôn giữ được nụ cười tươi, ăn ngon, ngủ đủ giấc và tận hưởng những ngày cuối năm thật nhẹ nhàng, thoải mái.",
+    "Mong rằng sang năm mới, mọi kế hoạch và dự định của cậu đều suôn sẻ, gặp nhiều điều may mắn và thật nhiều chuyện vui mỗi ngày nhé!"
   ],
-  closing: "Chúc em Giáng Sinh thật vui,",
-  psSecret: "P.S: Kéo xuống dưới nhé, có kha khá trò nghịch nho nhỏ và vài bất ngờ vui vui chuẩn bị riêng cho em đó! 🤫✨"
+  closing: "Chúc cậu Giáng Sinh an lành,",
+  psSecret: "P.S: Cậu kéo xuống dưới nghịch thử mấy thẻ bên dưới nhé, tớ có cài thêm vài hiệu ứng Giáng Sinh vui vui cho cậu bấm chơi đó! 🎄✨"
 };
 
 // 6. CÁC THẺ TƯƠNG TÁC — THẺ NGƯỜI TUYẾT (02)
 const SNOWMAN_CONFIG = {
   badge: "Bạn Đồng Hành Mùa Đông",
   title: "Chú Người Tuyết Quàng Khăn Đỏ",
-  subtitle: "Nhiệm vụ: Tiếp thêm chút hơi ấm và niềm vui cho em suốt mùa lễ hội.",
-  description: "Trời mùa đông lạnh rồi, nhớ mặc thêm áo ấm nhé! Chạm đèn lồng, nhận cốc ca cao nóng hoặc lật thẻ cào tuyết xem lời chúc bí mật nào!",
+  subtitle: "Nhiệm vụ: Gửi thêm chút hơi ấm và năng lượng vui vẻ tới Tâm mùa lễ hội.",
+  description: "Trời mùa đông lạnh rồi, cậu nhớ giữ ấm sức khỏe nhé! Chạm đèn lồng, nhận cốc ca cao nóng hoặc lật thẻ cào tuyết xem lời chúc bí mật nào!",
   hugMessages: [
-    "Gửi em một ly ca cao nóng nhiều marshmallow cho ấm bụng nhé! ☕✨",
-    "Quàng thêm chiếc khăn đỏ của chú người tuyết cho đỡ gió lạnh nào! 🧣❄️",
-    "Chúc em một mùa đông thật ấm áp, luôn vui vẻ và chẳng bao giờ mệt mỏi! 🌟",
-    "Tặng em 1000 điểm năng lượng tích cực cho những ngày cuối năm thật chill! ⚡🎄",
-    "Chú người tuyết nhắn là chúc em lúc nào cũng cười tươi rói nha! ⛄😊"
+    "Gửi Tâm một ly ca cao nóng nhiều marshmallow cho ấm bụng nhé! ☕✨",
+    "Mùa đông lạnh rồi, cậu nhớ mặc áo ấm khi ra ngoài nha! 🧣❄️",
+    "Chúc Tâm một mùa Giáng Sinh thật ấm áp và tràn đầy năng lượng tích cực! 🌟",
+    "Tặng cậu 1000 điểm vui vẻ để những ngày cuối năm lúc nào cũng thật chill! ⚡🎄",
+    "Chú người tuyết nhắn là chúc Tâm luôn vui tươi và gặp thật nhiều may mắn! ⛄😊"
   ],
-  scratchSecretTitle: "Lời Nhắn Dưới Lớp Tuyết ❄️",
-  scratchSecretMessage: "Cảm ơn em vì đã trở thành một người bạn thật đáng quý trong năm nay. Mong rằng dù bận rộn thế nào, tụi mình vẫn luôn giữ được sự vui vẻ, thoải mái và đồng hành cùng nhau qua thật nhiều mùa lễ hội nữa nhé!"
+  scratchSecretTitle: "Lời Chúc Dưới Lớp Tuyết ❄️",
+  scratchSecretMessage: "Chúc Tâm một mùa Giáng Sinh thật bình an, ấm áp và thật nhiều tiếng cười. Mong mọi điều tốt lành, thuận lợi và may mắn nhất sẽ luôn ghé thăm cậu trong năm mới nhé!"
 };
 
 // 7. CÁC THẺ TƯƠNG TÁC — THẺ ẢNH POLAROID (03)
 const GALLERY_CONFIG = {
-  badge: "Khoảnh Khắc Đáng Nhớ",
-  title: "Góc Ảnh Xinh Mùa Đông",
-  subtitle: "Chạm để đổi lời khen, thả tim, thử hiệu ứng mùa đông hoặc dán sticker Giáng Sinh lên khung ảnh nhé!",
+  badge: "Khoảnh Khắc Mùa Đông",
+  title: "Góc Ảnh Giáng Sinh Của Tâm",
+  subtitle: "Cậu chạm để đổi câu chúc, tặng sao lấp lánh, thử hiệu ứng mùa đông hoặc dán sticker Noel lên khung ảnh nhé!",
   compliments: [
-    "Góc chụp này quá đỉnh, nhìn siêu chill luôn! ✨📸",
-    "Năng lượng tích cực tỏa ra từ tấm ảnh này luôn nè! 🌟🎄",
-    "Ánh đèn thành phố buổi tối hợp với khung ảnh này ghê! 🌆✨",
-    "Nhìn khung hình này là thấy không khí lễ hội ngập tràn rồi! 🧣❄️",
-    "Lưu giữ một kỷ niệm thật đẹp của năm nay nhé! 🎞️✨"
+    "Chúc Tâm lúc nào cũng rạng rỡ và vui vẻ nhé! ✨🎄",
+    "Khung ảnh này nhìn siêu chill và bình yên luôn! 🌟📸",
+    "Chúc cậu những ngày cuối năm thật thảnh thơi và nhiều niềm vui! ❄️✨",
+    "Ánh đèn buổi tối kết hợp tuyết rơi nhìn hợp không khí Noel ghê! 🌆🎄",
+    "Chúc Tâm năm mới thêm thật nhiều chuyến đi và kỷ niệm đẹp nhé! 🎞️✨"
   ]
 };
 
@@ -99,53 +83,53 @@ const GALLERY_CONFIG = {
 const SANTA_CONFIG = {
   badge: "Chuyến Xe Bắc Cực",
   title: "Ông Già Noel & Chú Tuần Lộc Mũi Đỏ",
-  subtitle: "Cùng vượt qua bầu trời đầy sao để giao những điều ước tốt lành nhất.",
+  subtitle: "Cùng vượt qua bầu trời đầy sao để giao những lời chúc tốt lành tới Tâm.",
   santaQuotes: [
-    "Ho Ho Ho! Năm nay em vất vả rồi, xứng đáng có một mùa Noel thật thảnh thơi! 🎅✨",
-    "Tuần lộc mũi đỏ bảo cứ vui vẻ lạc quan như em là đi đâu cũng gặp may mắn! 🦌🌟",
-    "Ho Ho Ho! Ra đường nhớ mặc áo ấm kẻo cảm lạnh nhé bạn nhỏ! 🧣❄️",
-    "Túi quà của ông hôm nay chất đầy niềm vui và tiếng cười gửi tặng em đó! 🎁💫"
+    "Ho Ho Ho! Chúc Tâm một mùa Giáng Sinh thật thảnh thơi và nhiều niềm vui! 🎅✨",
+    "Tuần lộc mũi đỏ chúc cậu đi đâu cũng gặp may mắn và toàn chuyện vui! 🦌🌟",
+    "Ho Ho Ho! Mùa đông lạnh rồi, Tâm nhớ mặc ấm giữ gìn sức khỏe nhé! 🧣❄️",
+    "Túi quà của ông hôm nay chở đầy lời chúc bình an và tiếng cười gửi cậu đó! 🎁💫"
   ],
   wishes: [
-    "Chúc em luôn có thật nhiều niềm vui nhỏ xinh mỗi ngày và những giấc ngủ thật ngon.",
-    "Chúc mọi dự định, công việc và kế hoạch trong năm mới của em đều thuận lợi, rực rỡ.",
-    "Chúc em đi đâu cũng gặp toàn người dễ thương, ăn món gì cũng ngon và chẳng bao giờ phải buồn lâu.",
-    "Chúc em luôn khỏe mạnh, bình an và giữ mãi tinh thần lạc quan, đáng mến như bây giờ.",
-    "Và chúc tình bạn dễ thương của tụi mình luôn bền chặt, có thêm thật nhiều kèo đi chơi vui hết nấc!"
+    "Chúc Tâm luôn có thật nhiều niềm vui nhỏ xinh mỗi ngày và những giấc ngủ thật ngon.",
+    "Chúc mọi dự định, công việc và kế hoạch trong năm mới của cậu đều thuận lợi, hanh thông.",
+    "Chúc cậu đi đâu cũng gặp toàn người dễ mến, ăn món gì cũng thấy ngon và lúc nào cũng thoải mái.",
+    "Chúc Tâm luôn dồi dào sức khỏe, bình an và giữ mãi tinh thần lạc quan, vui tươi.",
+    "Chúc cậu một mùa Giáng Sinh trọn vẹn niềm vui và bước sang năm mới thật rực rỡ!"
   ]
 };
 
-// 9. CÁC THẺ TƯƠNG TÁC — THẺ MÓN QUÀ CUỐI (05)
+// 9. CÁC THẺ TƯƠNG TÁC — THẺ HỘP QUÀ LỜI CHÚC CUỐI (05)
 const GIFT_CONFIG = {
   badge: "Điều Bất Ngờ Cuối",
-  title: "Món Quà Giáng Sinh Tặng Em",
-  subtitle: "Cảm ơn em vì đã mang tới thật nhiều niềm vui cho năm nay.",
-  description: "Giáng Sinh này không cần điều gì quá cầu kỳ — chỉ mong em có những ngày cuối năm thật bình an, vui vẻ và tràn ngập tiếng cười!",
+  title: "Hộp Quà Lời Chúc Gửi Tâm",
+  subtitle: "Rút thử một thẻ chúc may mắn cho mùa Giáng Sinh và năm mới nhé cậu!",
+  description: "Chúc Tâm có một đêm Giáng Sinh thật ấm cúng, nhẹ nhàng và đón năm mới với thật nhiều điều tốt đẹp!",
   dateGifts: [
     {
-      emoji: "🍽️",
-      title: "Kèo Đi Ăn Món Em Thích",
-      detail: "Em cứ chọn quán ngon, hôm nào rảnh tụi mình lập kèo đi ăn thả ga nhé! (Hiệu lực: Không thời hạn)"
+      emoji: "🍀",
+      title: "Thẻ May Mắn Cả Năm",
+      detail: "Chúc Tâm bước sang năm mới làm gì cũng thuận buồm xuôi gió, gặp nhiều cơ hội tốt lành!"
     },
     {
-      emoji: "🧋",
-      title: "Kèo Trà Sữa & Tám Chuyện",
-      detail: "Một buổi tối thật chill, trà sữa full topping và tám đủ chuyện trên trời dưới biển."
+      emoji: "😄",
+      title: "Thẻ Niềm Vui Bất Tận",
+      detail: "Chúc cậu mỗi ngày đều có chuyện để mỉm cười, mọi lo âu mệt mỏi đều tan biến hết!"
     },
     {
-      emoji: "🎁",
-      title: "Món Quà Noel Bí Mật",
-      detail: "Một món quà nhỏ xinh đã được chuẩn bị sẵn và chờ dịp gặp mặt gửi tận tay em đó!"
+      emoji: "🌟",
+      title: "Thẻ Sức Khỏe & Bình An",
+      detail: "Chúc Tâm luôn thật khỏe mạnh, ăn ngon ngủ yên và lúc nào tinh thần cũng tràn đầy năng lượng!"
     },
     {
-      emoji: "📸",
-      title: "Kèo Dạo Phố & Sống Ảo Noel",
-      detail: "Đi dạo phố đèn Giáng Sinh và anh sẵn sàng làm phó nháy có tâm chụp ảnh xinh cho em!"
+      emoji: "✨",
+      title: "Thẻ Rực Rỡ & Thành Công",
+      detail: "Chúc mọi mục tiêu, dự định cậu ấp ủ trong năm mới đều đạt được kết quả thật xứng đáng!"
     },
     {
-      emoji: "🎬",
-      title: "Kèo Xem Phim & Bắp Rang Bơ",
-      detail: "Chọn một bộ phim thật hay cuối tuần để xả stress sau một năm cố gắng thật chăm chỉ!"
+      emoji: "🎄",
+      title: "Thẻ Giáng Sinh Thật Chill",
+      detail: "Chúc cậu một mùa lễ hội thật thư thái, ấm áp bên gia đình và những người cậu quý mến!"
     }
   ]
 };
