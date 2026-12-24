@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Thiệp Giáng Sinh Dành Riêng Cho Em ✨🎄</title>
+  <meta name="description" content="Thiệp Giáng Sinh tương tác 3D lung linh, tuyết rơi và nhiều điều bất ngờ nhỏ xinh dành riêng cho em." />
+
+  <!-- Google Fonts hỗ trợ đầy đủ Tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="mode-3d">
+  <!-- ===== CANVAS TUYẾT RƠI 3D ĐA TẦNG ===== -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- ===== CANVAS PHÁO HOA, SAO BĂNG & ÁNH KIM ===== -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- ===== THANH TIẾN TRÌNH CUỘN KIỂU TUẦN LỘC ===== -->
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scroll-progress-fill">
+      <span class="scroll-sleigh-icon">🛷</span>
+    </div>
+  </div>
+
+  <!-- ===== DÂY ĐÈN GIÁNG SINH LUNG LINH TƯƠNG TÁC TRÊN CÙNG ===== -->
+  <div class="fairy-lights-bar" id="fairy-lights" aria-label="Dây đèn Giáng Sinh tương tác">
+    <svg class="fairy-wire" viewBox="0 0 1200 62" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,6 Q150,52 300,14 T600,16 T900,14 T1200,8" fill="none" stroke="rgba(122,82,48,0.45)" stroke-width="2.4" />
+    </svg>
+    <div class="fairy-bulbs" id="fairy-bulbs"></div>
+  </div>
+
+  <!-- ===== XE TUẦN LỘC BAY QUA BẦU TRỜI ===== -->
+  <div class="flying-sleigh" id="flying-sleigh" aria-hidden="true">
+    <div class="sleigh-trail"></div>
+    <span class="sleigh-emoji">✨🛷🎅🦌🦌</span>
+  </div>
+
+  <!-- ===== TRANG TRÍ 3D PARALLAX LƠ LỬNG HAI BÊN KHI LƯỚT ===== -->
+  <div class="ambient-decor-layer" aria-hidden="true">
+    <!-- Đèn bokeh ấm -->
+    <div class="bokeh-orb orb-1" data-parallax="0.18"></div>
+    <div class="bokeh-orb orb-2" data-parallax="-0.22"></div>
+    <div class="bokeh-orb orb-3" data-parallax="0.26"></div>
+    <div class="bokeh-orb orb-4" data-parallax="-0.15"></div>
+
+    <!-- Cành thông & quả châu lắc lư theo cuộn -->
+    <div class="float-ornament orn-pine-tl" data-parallax="0.32" data-rotate="12">
+      <svg viewBox="0 0 120 120" fill="none">
+        <path d="M8 18 C40 24, 72 48, 98 86" stroke="#1E5C49" stroke-width="4" stroke-linecap="round"/>
+        <path d="M22 22 L42 8 M34 30 L60 18 M48 40 L78 32 M64 54 L94 50 M30 28 L16 48 M46 42 L28 66 M64 58 L46 84" stroke="#26735B" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="48" cy="36" r="7" fill="#B8291E"/>
+        <circle cx="58" cy="44" r="6" fill="#D43B2E"/>
+        <circle cx="44" cy="47" r="5.5" fill="#9A1F16"/>
+        <circle cx="46" cy="34" r="2" fill="#FFCBC5"/>
+      </svg>
+    </div>
+
+    <div class="float-ornament orn-bauble-tr" data-parallax="-0.28" data-rotate="-15">
+      <svg viewBox="0 0 90 120" fill="none">
+        <line x1="45" y1="0" x2="45" y2="30" stroke="#C8943E" stroke-width="2.5"/>
+        <rect x="36" y="28" width="18" height="10" rx="3" fill="#D8A44A"/>
+        <circle cx="45" cy="70" r="32" fill="url(#baubleRed)"/>
+        <path d="M18 65 Q45 80 72 65" stroke="#F4D58D" stroke-width="3" fill="none" stroke-dasharray="4 4"/>
+        <ellipse cx="34" cy="56" rx="7" ry="11" transform="rotate(-22 34 56)" fill="rgba(255,255,255,0.28)"/>
+        <defs>
+          <radialGradient id="baubleRed" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#DF4637"/>
+            <stop offset="65%" stop-color="#A12217"/>
+            <stop offset="100%" stop-color="#6B130C"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="float-ornament orn-candy-ml" data-parallax="0.38" data-rotate="24">
+      <svg viewBox="0 0 80 110" fill="none">
+        <path d="M26 98 L26 34 C26 14, 58 14, 58 34 C58 40, 52 43, 47 40" stroke="#FFFDF9" stroke-width="14" stroke-linecap="round"/>
+        <path d="M26 98 L26 34 C26 14, 58 14, 58 34" stroke="#B9271C" stroke-width="14" stroke-linecap="round" stroke-dasharray="10 14"/>
+        <path d="M26 98 L26 34 C26 14, 58 14, 58 34" stroke="rgba(255,255,255,0.35)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="float-ornament orn-star-mr" data-parallax="-0.34" data-rotate="-28">
+      <svg viewBox="0 0 90 90" fill="none">
+        <path d="M45 6 L54 32 L82 34 L59 51 L67 78 L45 62 L23 78 L31 51 L8 34 L36 32 Z" fill="url(#goldStar)" stroke="#B77E27" stroke-width="2"/>
+        <defs>
+          <linearGradient id="goldStar" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFF0BC"/>
+            <stop offset="50%" stop-color="#E2AC4C"/>
+            <stop offset="100%" stop-color="#B87F24"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="float-ornament orn-bauble-bl" data-parallax="0.25" data-rotate="18">
+      <svg viewBox="0 0 90 110" fill="none">
+        <line x1="45" y1="0" x2="45" y2="24" stroke="#C8943E" stroke-width="2"/>
+        <rect x="37" y="22" width="16" height="9" rx="3" fill="#D8A44A"/>
+        <circle cx="45" cy="62" r="28" fill="url(#baubleGreen)"/>
+        <path d="M22 60 L34 52 L45 64 L56 52 L68 60" stroke="#F4D58D" stroke-width="2.5" fill="none"/>
+        <ellipse cx="35" cy="50" rx="6" ry="9" transform="rotate(-20 35 50)" fill="rgba(255,255,255,0.24)"/>
+        <defs>
+          <radialGradient id="baubleGreen" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#35927A"/>
+            <stop offset="70%" stop-color="#155C4C"/>
+            <stop offset="100%" stop-color="#0B3B30"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="float-ornament orn-holly-br" data-parallax="-0.3" data-rotate="-20">
+      <svg viewBox="0 0 110 90" fill="none">
+        <path d="M55 48 C34 22, 12 28, 10 48 C28 54, 34 72, 55 56 Z" fill="#1C6B57"/>
+        <path d="M55 48 C76 22, 98 28, 100 48 C82 54, 76 72, 55 56 Z" fill="#155444"/>
+        <circle cx="55" cy="48" r="8" fill="#C42B1E"/>
+        <circle cx="46" cy="57" r="7" fill="#A01E14"/>
+        <circle cx="64" cy="57" r="7" fill="#D63B2E"/>
+        <circle cx="53" cy="45" r="2.2" fill="#FFD6D1"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ===== THANH ĐIỀU KHIỂN NỔI TRÊN CÙNG ===== -->
+  <header class="top-bar">
+    <button type="button" class="pill-btn love-pill" id="love-pill-btn" title="Bấm để thả tim gửi em!">
+      <span class="pill-heart">♥</span>
+      <span id="top-badge-label">Tặng gửi em</span>
+      <span class="love-badge-count" id="global-love-count" hidden>0</span>
+    </button>
+
+    <div class="top-bar-right">
+      <button type="button" class="icon-pill-btn" id="snow-mode-btn" title="Đổi mật độ tuyết rơi">
+        <span class="btn-emoji">❄️</span>
+        <span class="hide-xs" id="snow-mode-label">Tuyết vừa</span>
+      </button>
+
+      <button type="button" class="icon-pill-btn active" id="toggle-3d-btn" title="Bật/Tắt góc nhìn 3D nổi">
+        <span class="btn-emoji">🧊</span>
+        <span>3D</span>
+      </button>
+
+      <button type="button" class="icon-pill-btn" id="lights-mode-btn" title="Đổi kiểu nhấp nháy dây đèn">
+        <span class="btn-emoji">💡</span>
+      </button>
+
+      <button type="button" class="pill-btn music-pill" id="music-toggle-btn" title="Bật / Tắt nhạc Giáng Sinh">
+        <span class="music-text" id="music-label">Bật nhạc Noel</span>
+        <span class="music-disc" id="music-disc" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== THANH CHẤM CHỈ BÁO TRANG BÊN PHẢI ===== -->
+  <nav class="side-dots" id="side-dots" aria-label="Điều hướng thẻ Giáng Sinh">
+    <button class="dot active" data-target="card-1" title="01 • Phong bì thư Giáng Sinh"></button>
+    <button class="dot" data-target="card-2" title="02 • Chú Người Tuyết"></button>
+    <button class="dot" data-target="card-3" title="03 • Góc Ảnh Của Em"></button>
+    <button class="dot" data-target="card-4" title="04 • Ông Già Noel & Tuần Lộc"></button>
+    <button class="dot" data-target="card-5" title="05 • Món Quà Bí Mật"></button>
+  </nav>
+
+  <!-- ===== THẺ AUDIO CHÍNH (ĐỌC TỪ CONST MUSIC_URL TRONG CONFIG.JS) ===== -->
+  <audio id="bg-audio" loop preload="auto"></audio>
+
+  <!-- ===== NỘI DUNG CHÍNH: 5 THẺ 3D KỂ CHUYỆN ===== -->
+  <main class="story-stage" id="story-stage">
+
+    <!-- =================================================================== -->
+    <!-- CARD 01: TOÀN KHUNG LÀ BỨC THƯ GIÁNG SINH (KHÔNG CÓ NÚT NGOÀI KHUNG) -->
+    <!-- =================================================================== -->
+    <section class="story-section" id="card-1" data-index="0">
+      <div class="card-3d-wrap" data-tilt-card>
+        <div class="envelope-full-card" id="envelope-card">
+          <!-- Trang trí cành thông & quả mọng SVG sắc nét ở góc khung bức thư -->
+          <div class="card-corner-holly corner-tl" aria-hidden="true">
+            <svg width="46" height="40" viewBox="0 0 90 78" fill="none">
+              <path d="M44 40 C24 14, 4 20, 4 40 C22 46, 26 62, 44 48 Z" fill="#1C6B57"/>
+              <path d="M44 40 C64 14, 84 20, 84 40 C66 46, 62 62, 44 48 Z" fill="#145242"/>
+              <circle cx="44" cy="40" r="8" fill="#C42B1E"/>
+              <circle cx="35" cy="49" r="7" fill="#9E1B12"/>
+              <circle cx="53" cy="49" r="7" fill="#DA3D30"/>
+              <circle cx="42" cy="37" r="2.2" fill="#FFD6D1"/>
+            </svg>
+          </div>
+          <div class="card-corner-sparkle corner-tr" aria-hidden="true">✦</div>
+
+          <!-- Viền thư bưu điện Giáng Sinh cổ điển -->
+          <div class="envelope-airmail-frame">
+            <!-- Bối cảnh 3D của Phong Bì Toàn Khung -->
+            <div class="envelope-3d-scene" id="envelope-scene">
+              <!-- Ánh sáng vàng ấm tỏa ra khi mở thư -->
+              <div class="envelope-magic-glow" aria-hidden="true"></div>
+
+              <!-- Mặt lưng bên trong phong bì (họa tiết Noel đỏ vàng) -->
+              <div class="env-back-interior">
+                <div class="env-interior-pattern"></div>
+              </div>
+
+              <!-- TỜ THƯ CHÍNH TRƯỢT LÊN KHI MỞ PHONG BÌ -->
+              <article class="letter-sheet" id="letter-sheet" aria-hidden="true">
+                <div class="letter-paper-inner">
+                  <!-- Góc gấp lại thư tinh tế bên trong lá thư -->
+                  <button type="button" class="letter-close-chip" id="letter-close-btn" title="Gấp thư lại để xem lại hiệu ứng mở">
+                    <span>✦ Gấp lại</span>
+                  </button>
+
+                  <!-- Ảnh em người yêu dạng Mini Polaroid kẹp ghim vàng trên góc lá thư -->
+                  <div class="letter-mini-polaroid" id="letter-mini-photo" role="button" tabindex="0" title="Chạm để phóng to ảnh em yêu">
+                    <span class="gold-paperclip" aria-hidden="true">📎</span>
+                    <img id="letter-photo-img" src="" alt="Ảnh người yêu" />
+                    <span class="mini-polaroid-caption">Em yêu ♥</span>
+                  </div>
+
+                  <div class="letter-ornament-top">❄ ✦ 🎄 ✦ ❄</div>
+                  <p class="letter-tag" id="letter-holiday-tag">Đêm Giáng Sinh 2026</p>
+                  <h2 class="letter-greeting" id="letter-greeting">Gửi em yêu của anh,</h2>
+
+                  <div class="letter-body" id="letter-paragraphs"></div>
+
+                  <div class="letter-footer-sign">
+                    <span class="letter-closing" id="letter-closing">Thương em rất nhiều,</span>
+                    <span class="letter-sender" id="letter-sender">Anh ♥</span>
+                  </div>
+
+                  <div class="letter-ps-inline" id="letter-ps-inline"></div>
+                </div>
+              </article>
+
+              <!-- Nếp gấp 2 bên và mặt trước túi phong bì -->
+              <div class="env-pocket-left"></div>
+              <div class="env-pocket-right"></div>
+              <div class="env-pocket-bottom"></div>
+
+              <!-- Đường chỉ vàng tinh tế dọc các nếp gấp phong bì -->
+              <svg class="env-crease-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" y1="0" x2="50" y2="50" stroke="rgba(196,144,58,0.34)" stroke-width="0.45"/>
+                <line x1="100" y1="0" x2="50" y2="50" stroke="rgba(196,144,58,0.34)" stroke-width="0.45"/>
+                <polyline points="0,100 44,48 56,48 100,100" fill="none" stroke="rgba(196,144,58,0.45)" stroke-width="0.5"/>
+              </svg>
+
+              <!-- Tiêu đề mạ vàng sang trọng trên mặt thư (không bị cắt clip-path) -->
+              <div class="env-address-block" id="env-address-block">
+                <span class="env-holiday-mini" id="env-holiday-mini">Đêm Giáng Sinh 2026</span>
+                <h1 class="env-to-title" id="env-to-title">Anh ❤️ Em</h1>
+                <p class="env-to-subtitle" id="env-to-subtitle">Giáng Sinh An Lành & Hạnh Phúc</p>
+              </div>
+
+              <!-- NẮP PHONG BÌ 3D MỞ LÊN KHI CHẠM CON DẤU SÁP -->
+              <div class="env-top-flap" id="env-top-flap">
+                <div class="env-flap-outer">
+                  <div class="env-flap-gold-trim"></div>
+                </div>
+                <div class="env-flap-inner"></div>
+              </div>
+
+              <!-- CHỨC NĂNG 2 TRÊN BỨC THƯ: TEM THƯ BẮC CỰC (GÓC TRÊN PHẢI — KHÔNG BỊ CLIP) -->
+              <div class="env-stamp-slot" id="postage-stamp" role="button" tabindex="0" title="Chạm để đổi bộ tem Giáng Sinh Bắc Cực">
+                <div class="stamp-perforation">
+                  <span class="stamp-icon" id="stamp-icon">🎄</span>
+                  <span class="stamp-code" id="stamp-label">NOEL 26</span>
+                </div>
+              </div>
+
+              <!-- CHỨC NĂNG 3 TRÊN BỨC THƯ: DẤU BƯU ĐIỆN & THẺ P.S. BÍ MẬT (GÓC DƯỚI TRÁI) -->
+              <div class="env-postmark-charm" id="postmark-seal" role="button" tabindex="0" title="Chạm dấu bưu điện để gửi tim bay & đọc lời nhắn bí mật">
+                <div class="postmark-ring">
+                  <span class="postmark-top">BẮC CỰC</span>
+                  <span class="postmark-star">★</span>
+                  <span class="postmark-date" id="env-stamp-date">24.12</span>
+                </div>
+                <span class="postmark-hint">P.S. bí mật ✨</span>
+              </div>
+
+              <!-- Trang trí nhỏ góc dưới phải -->
+              <div class="env-wax-ribbon-deco" aria-hidden="true">
+                <span>✦</span>
+                <span class="env-counter-badge">01 / 05</span>
+              </div>
+
+              <!-- CHỨC NĂNG 1 TRÊN BỨC THƯ: CON DẤU SÁP ĐỎ 3D MỞ THƯ -->
+              <div class="wax-seal-trigger" id="wax-seal-btn" role="button" tabindex="0" aria-label="Chạm con dấu sáp để mở phong bì thư">
+                <div class="wax-seal-pulse" aria-hidden="true"></div>
+                <div class="wax-seal-disc">
+                  <span class="wax-seal-ring"></span>
+                  <span class="wax-seal-heart">♥</span>
+                </div>
+                <span class="wax-seal-hint" id="seal-hint-text">Chạm con dấu để mở thư</span>
+              </div>
+
+              <!-- Bóng bay máy bay giấy + pop-up P.S. bí mật -->
+              <div class="secret-ps-popover" id="secret-ps-popover" hidden>
+                <button type="button" class="ps-close-x" id="ps-close-x" aria-label="Đóng">×</button>
+                <div class="ps-tag">💌 Lời nhắn gửi kèm dấu bưu điện</div>
+                <p id="ps-popover-text"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gợi ý cuộn xuống tinh tế bên dưới viền (không phải nút bấm) -->
+          <div class="scroll-cue-whisper" aria-hidden="true">
+            <span>Lướt xuống để mở tiếp các thẻ 3D</span>
+            <span class="cue-arrow">↓</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CARD 02: CHÚ NGƯỜI TUYẾT QUÀNG KHĂN ĐỎ (LẬT 3D + CÀO TUYẾT + ĐÈN + ÔM) -->
+    <!-- =================================================================== -->
+    <section class="story-section" id="card-2" data-index="1">
+      <div class="card-3d-wrap" data-tilt-card>
+        <div class="flip-card-scene" id="snowman-flip-scene">
+          <div class="flip-card-inner">
+
+            <!-- MẶT TRƯỚC THẺ NGƯỜI TUYẾT -->
+            <div class="festive-card flip-face flip-front" id="snowman-card">
+              <!-- Dây lá thông treo đỉnh thẻ -->
+              <div class="card-top-garland" aria-hidden="true">
+                <span>🌲</span><span>✦</span><span>🔔</span><span>✦</span><span>🌲</span>
+              </div>
+
+              <div class="card-header-row">
+                <span class="card-badge badge-mint" id="snowman-badge">Bạn Đồng Hành Mùa Đông</span>
+                <span class="card-step-num">02 / 05</span>
+              </div>
+
+              <h2 class="card-title" id="snowman-title">Chú Người Tuyết Quàng Khăn Đỏ</h2>
+              <p class="card-subtitle" id="snowman-subtitle"></p>
+
+              <!-- Khung ảnh 3D với các điểm chạm tương tác trực tiếp -->
+              <div class="artwork-stage snowman-stage" id="snowman-stage">
+                <div class="lantern-warm-halo" aria-hidden="true"></div>
+                <img id="snowman-img" class="card-artwork-img" src="" alt="Chú Người Tuyết Quàng Khăn Đỏ" />
+
+                <!-- CHỨC NĂNG 1: THANH NHIỆT ĐỘ Ủ ẤM BÀN TAY (GÓC TRÊN PHẢI ẢNH) -->
+                <button type="button" class="floating-toy-chip warmth-chip" id="warmth-meter" title="Bấm để ủ ấm cho em!">
+                  <span class="warmth-icon" id="warmth-icon">❄️</span>
+                  <span id="warmth-temp">14°C</span>
+                </button>
+
+                <!-- CHỨC NĂNG 2: ĐIỂM CHẠM ĐÈN LỒNG SƯỞI ẤM TRÊN ẢNH -->
+                <button type="button" class="hotspot-dot lantern-hotspot" id="lantern-hotspot" title="Chạm đèn lồng để thắp sáng sưởi ấm">
+                  <span class="hotspot-ping"></span>
+                  <span class="hotspot-core">🏮</span>
+                  <span class="hotspot-tip">Thắp đèn</span>
+                </button>
+
+                <!-- Hạt đom đóm ấm khi bật đèn lồng -->
+                <div class="fireflies-layer" id="snowman-fireflies" aria-hidden="true"></div>
+              </div>
+
+              <p class="card-desc" id="snowman-desc"></p>
+
+              <!-- CHỨC NĂNG 3 & 4: ÔM ẤM ÁP + LẬT THẺ 3D CÀO TUYẾT -->
+              <div class="card-actions">
+                <button type="button" class="btn-primary-crimson" id="hug-btn">
+                  <span class="btn-ico">♡</span>
+                  <span>Nhận một cái ôm ấm áp</span>
+                </button>
+                <button type="button" class="btn-soft-cream" id="flip-snowman-btn">
+                  <span class="btn-ico">❄️</span>
+                  <span>Lật thẻ cào tuyết xem bí mật</span>
+                </button>
+              </div>
+
+              <p class="card-footnote" id="hug-counter-text">Chưa có cái ôm nào được mở — chạm để nhận nhé!</p>
+            </div>
+
+            <!-- MẶT SAU THẺ NGƯỜI TUYẾT: CÀO LỚP TUYẾT MỜ BÍ MẬT -->
+            <div class="festive-card flip-face flip-back">
+              <div class="card-header-row">
+                <span class="card-badge badge-gold">Bí Mật Sau Thẻ</span>
+                <span class="card-step-num">02 / 05</span>
+              </div>
+
+              <h3 class="card-title back-title" id="scratch-title">Bí Mật Dưới Lớp Tuyết ❄️</h3>
+              <p class="card-subtitle">Dùng ngón tay hoặc chuột cào nhẹ lớp tuyết trắng bên dưới để đọc lời hứa nhé!</p>
+
+              <div class="scratch-box" id="scratch-box">
+                <div class="scratch-secret-under">
+                  <div class="scratch-heart-emblem">💝</div>
+                  <p class="scratch-secret-text" id="scratch-secret-text"></p>
+                  <span class="scratch-sign" id="scratch-sign">— Từ Anh —</span>
+                </div>
+                <canvas id="scratch-canvas"></canvas>
+                <div class="scratch-progress-pill" id="scratch-percent">Đã cào 0%</div>
+              </div>
+
+              <div class="card-actions">
+                <button type="button" class="btn-soft-cream" id="reset-scratch-btn">
+                  <span>❄️ Phủ tuyết lại để cào tiếp</span>
+                </button>
+                <button type="button" class="btn-primary-crimson" id="flip-snowman-back-btn">
+                  <span>↩ Lật về chú Người Tuyết</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CARD 03: GÓC ẢNH POLAROID 3D CỦA EM NGƯỜI YÊU (CONFIG.JS DRIVEN)    -->
+    <!-- =================================================================== -->
+    <section class="story-section" id="card-3" data-index="2">
+      <div class="card-3d-wrap" data-tilt-card>
+        <div class="festive-card gallery-card" id="gallery-card">
+          <!-- Dây kẹp ảnh Polaroid gỗ + đèn mini -->
+          <div class="polaroid-twine-bar" aria-hidden="true">
+            <span class="twine-bulb b1"></span>
+            <span class="twine-pin">🪵</span>
+            <span class="twine-bulb b2"></span>
+            <span class="twine-pin">🪵</span>
+            <span class="twine-bulb b3"></span>
+          </div>
+
+          <div class="card-header-row">
+            <span class="card-badge badge-rose" id="gallery-badge">Khoảnh Khắc Rạng Rỡ</span>
+            <span class="card-step-num">03 / 05</span>
+          </div>
+
+          <h2 class="card-title" id="gallery-title">Góc Ảnh Của Riêng Em</h2>
+          <p class="card-subtitle" id="gallery-subtitle"></p>
+
+          <!-- KHUNG POLAROID 3D XẾP CHỒNG + LỚP FILTER + STICKER + THẢ TIM -->
+          <div class="polaroid-deck-stage">
+            <div class="polaroid-bg-card card-back-2" aria-hidden="true"></div>
+            <div class="polaroid-bg-card card-back-1" aria-hidden="true"></div>
+
+            <!-- CHỨC NĂNG 1: KHUNG ẢNH POLAROID 3D TƯƠNG TÁC (CHẠM ĐÚP THẢ TIM / DÁN STICKER) -->
+            <div class="polaroid-frame" id="polaroid-frame">
+              <div class="polaroid-photo-wrap filter-snow" id="polaroid-photo-wrap">
+                <img id="gallery-main-img" src="" alt="Ảnh người yêu xinh xắn" />
+
+                <!-- Các lớp hiệu ứng filter mùa đông live trên ảnh -->
+                <div class="photo-fx-overlay fx-snow" aria-hidden="true"></div>
+                <div class="photo-fx-overlay fx-bokeh" aria-hidden="true"></div>
+                <div class="photo-fx-overlay fx-hearts" aria-hidden="true"></div>
+
+                <!-- Lớp dán sticker tương tác -->
+                <div class="sticker-canvas-layer" id="sticker-layer"></div>
+
+                <!-- Trái tim lớn bật lên khi double-tap hoặc bấm nút tim -->
+                <div class="big-heart-pop" id="big-heart-pop" aria-hidden="true">❤️</div>
+
+                <!-- Nút tim nổi trên góc ảnh -->
+                <button type="button" class="photo-love-fab" id="photo-love-btn" title="Thả tim cho em!">
+                  <span>❤️</span>
+                  <span id="photo-love-count">99</span>
+                </button>
+
+                <!-- Chỉ số số ảnh hiện tại -->
+                <span class="photo-index-pill" id="photo-index-pill">1 / 2</span>
+              </div>
+
+              <div class="polaroid-meta">
+                <p class="polaroid-caption" id="gallery-caption"></p>
+                <span class="polaroid-date" id="gallery-date"></span>
+              </div>
+            </div>
+          </div>
+
+          <p class="gallery-love-note" id="gallery-note"></p>
+
+          <!-- CHỨC NĂNG 2: THANH ĐỔI HIỆU ỨNG MÙA ĐÔNG TRÊN ẢNH -->
+          <div class="toy-toolbar" role="group" aria-label="Hiệu ứng khung ảnh">
+            <span class="toolbar-label">Hiệu ứng:</span>
+            <button type="button" class="mini-chip active" data-filter="snow">❄️ Tuyết</button>
+            <button type="button" class="mini-chip" data-filter="bokeh">✨ Bokeh</button>
+            <button type="button" class="mini-chip" data-filter="hearts">💕 Tim</button>
+            <button type="button" class="mini-chip" data-filter="vintage">🎞️ Cổ điển</button>
+          </div>
+
+          <!-- CHỨC NĂNG 3: DÁN STICKER GIÁNG SINH LÊN ẢNH -->
+          <div class="toy-toolbar sticker-toolbar" role="group" aria-label="Dán sticker lên ảnh">
+            <span class="toolbar-label">Dán hình:</span>
+            <button type="button" class="sticker-pick active" data-sticker="❤️">❤️</button>
+            <button type="button" class="sticker-pick" data-sticker="🎄">🎄</button>
+            <button type="button" class="sticker-pick" data-sticker="❄️">❄️</button>
+            <button type="button" class="sticker-pick" data-sticker="⭐">⭐</button>
+            <button type="button" class="sticker-pick" data-sticker="🎀">🎀</button>
+            <button type="button" class="mini-chip clear-chip" id="clear-stickers-btn" title="Xóa sticker đã dán">↺ Xóa</button>
+          </div>
+
+          <!-- CHỨC NĂNG 4: CHUYỂN ẢNH TRONG BỘ SƯU TẬP + PHÓNG TO -->
+          <div class="card-actions row-two">
+            <button type="button" class="btn-primary-crimson" id="next-photo-btn">
+              <span>📸 Lật ảnh tiếp</span>
+            </button>
+            <button type="button" class="btn-soft-cream" id="zoom-photo-btn">
+              <span>🔍 Xem ảnh lớn</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CARD 04: ÔNG GIÀ NOEL & CHÚ TUẦN LỘC MŨI ĐỎ (4+ TƯƠNG TÁC)          -->
+    <!-- =================================================================== -->
+    <section class="story-section" id="card-4" data-index="3">
+      <div class="card-3d-wrap" data-tilt-card>
+        <div class="festive-card santa-card" id="santa-card">
+          <!-- Hai quả chuông vàng đung đưa trên đầu thẻ -->
+          <div class="hanging-bells-bar" id="hanging-bells" aria-hidden="true">
+            <span class="jingle-bell bell-l">🔔</span>
+            <span class="bell-holly">🌿🍓🌿</span>
+            <span class="jingle-bell bell-r">🔔</span>
+          </div>
+
+          <div class="card-header-row">
+            <span class="card-badge badge-peach" id="santa-badge">Chuyến Xe Bắc Cực</span>
+            <span class="card-step-num">04 / 05</span>
+          </div>
+
+          <h2 class="card-title" id="santa-title">Ông Già Noel & Chú Tuần Lộc Mũi Đỏ</h2>
+          <p class="card-subtitle" id="santa-subtitle"></p>
+
+          <!-- Khung ảnh Ông Già Noel & Tuần Lộc với 2 điểm chạm vui nhộn -->
+          <div class="artwork-stage santa-stage" id="santa-stage">
+            <img id="santa-img" class="card-artwork-img" src="" alt="Ông Già Noel và Chú Tuần Lộc Mũi Đỏ" />
+
+            <!-- Bong bóng lời nói của Ông Già Noel -->
+            <div class="santa-speech-bubble" id="santa-bubble" hidden>Ho Ho Ho! 🎅</div>
+
+            <!-- CHỨC NĂNG 1: CHẠM MŨ ÔNG GIÀ NOEL -->
+            <button type="button" class="hotspot-dot santa-hat-hotspot" id="santa-hat-hotspot" title="Chạm Ông Già Noel nghe câu chúc Ho Ho Ho!">
+              <span class="hotspot-ping"></span>
+              <span class="hotspot-core">🎅</span>
+              <span class="hotspot-tip">Ho Ho Ho!</span>
+            </button>
+
+            <!-- CHỨC NĂNG 2: CHẠM MŨI ĐỎ TUẦN LỘC ĐỂ PHÓNG XE TUẦN LỘC BAY -->
+            <button type="button" class="hotspot-dot rudolf-nose-hotspot" id="rudolf-nose-hotspot" title="Chạm mũi đỏ tuần lộc gọi xe kéo bay qua trời!">
+              <span class="hotspot-ping red-ping"></span>
+              <span class="hotspot-core nose-core">✨</span>
+              <span class="hotspot-tip">Mũi đỏ phát sáng</span>
+            </button>
+          </div>
+
+          <!-- HỘP ĐIỀU ƯỚC TƯƠNG TÁC + CHỨC NĂNG 3: NGÔI SAO BĂNG GỬI ĐIỀU ƯỚC -->
+          <div class="wish-card-box" id="wish-card-box">
+            <div class="wish-box-head">
+              <span class="wish-counter" id="wish-counter">Điều ước 1 / 5</span>
+              <button type="button" class="wish-star-btn" id="wish-star-btn" title="Chạm ngôi sao để gửi điều ước lên bầu trời đêm!">
+                <span class="star-glyph">★</span>
+                <span class="star-hint">Gửi lên trời</span>
+              </button>
+            </div>
+            <p class="wish-text" id="wish-text"></p>
+          </div>
+
+          <!-- CHỨC NĂNG 4 & 5: RUNG CHUÔNG TUẦN LỘC + ĐỔI ĐIỀU ƯỚC -->
+          <div class="card-actions">
+            <button type="button" class="btn-primary-pine" id="ring-bell-btn">
+              <span class="btn-ico">🔔</span>
+              <span>Rung chuông tuần lộc</span>
+            </button>
+            <button type="button" class="btn-soft-cream" id="next-wish-btn">
+              <span class="btn-ico">💫</span>
+              <span>Đổi điều ước tiếp theo</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CARD 05: MÓN QUÀ DÀNH RIÊNG CHO EM (HỘP QUÀ + VÒNG QUAY + NẾN + PHÁO HOA) -->
+    <!-- =================================================================== -->
+    <section class="story-section" id="card-5" data-index="4">
+      <div class="card-3d-wrap" data-tilt-card>
+        <div class="festive-card gift-card" id="gift-card">
+          <!-- CHỨC NĂNG 1: NƠ RỒNG ĐỎ VÀNG TRÊN ĐỈNH THẺ — BẤM BẮN PHÁO HOA NOEL -->
+          <button type="button" class="gift-top-bow" id="gift-bow-btn" title="Chạm chiếc nơ để bắn pháo hoa đêm Giáng Sinh!">
+            <span class="bow-emoji">🎀</span>
+            <span class="bow-tag">Bắn pháo hoa ✨</span>
+          </button>
+
+          <div class="card-header-row">
+            <span class="card-badge badge-mint" id="gift-badge">Điều Bất Ngờ Cuối</span>
+            <span class="card-step-num">05 / 05</span>
+          </div>
+
+          <h2 class="card-title" id="gift-title">Món Quà Dành Riêng Cho Em</h2>
+          <p class="card-subtitle" id="gift-subtitle"></p>
+
+          <!-- Khung ảnh Hộp Quà Lấp Lánh + Nến Ước Nguyện tương tác -->
+          <div class="artwork-stage gift-stage" id="gift-stage">
+            <div class="fireplace-warm-glow" aria-hidden="true"></div>
+            <img id="gift-img" class="card-artwork-img" src="" alt="Hộp Quà Giáng Sinh Lấp Lánh" />
+
+            <!-- CHỨC NĂNG 2: NGỌN NẾN GIÁNG SINH — CHẠM ĐỂ THỔI NẾN / THẮP NẾN ƯỚC NGUYỆN -->
+            <button type="button" class="candle-widget lit" id="candle-widget" title="Chạm để thổi nến ước nguyện Giáng Sinh!">
+              <span class="candle-flame-wrap">
+                <span class="candle-flame"></span>
+                <span class="candle-smoke"></span>
+              </span>
+              <span class="candle-body"></span>
+              <span class="candle-label" id="candle-label">Thổi nến ước</span>
+            </button>
+          </div>
+
+          <p class="card-desc" id="gift-desc"></p>
+
+          <!-- Hộp hiển thị Vòng Quay Món Quà Hẹn Hò -->
+          <div class="gift-roulette-box" id="gift-roulette-box">
+            <span class="roulette-emoji" id="roulette-emoji">🎁</span>
+            <div class="roulette-info">
+              <strong class="roulette-title" id="roulette-title">Phiếu Quà Hẹn Hò Bí Mật</strong>
+              <span class="roulette-sub" id="roulette-sub">Bấm "Đổi món quà" để quay chọn bất ngờ nhé!</span>
+            </div>
+          </div>
+
+          <!-- CHỨC NĂNG 3 & 4: MỞ HỘP QUÀ BÍ MẬT + ĐỔI MÓN QUÀ HẸN HÒ -->
+          <div class="card-actions">
+            <button type="button" class="btn-primary-crimson" id="open-gift-btn">
+              <span class="btn-ico">🎁</span>
+              <span>Mở hộp quà bí mật</span>
+            </button>
+            <button type="button" class="btn-soft-cream" id="spin-gift-btn">
+              <span class="btn-ico">🎰</span>
+              <span>Đổi món quà hẹn hò</span>
+            </button>
+          </div>
+
+          <p class="card-footnote final-signature" id="footer-signature"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== MODAL MỞ HỘP QUÀ BÍ MẬT SANG TRỌNG ===== -->
+  <div class="modal-backdrop" id="gift-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-gift-title">
+    <div class="modal-card gift-reveal-modal">
+      <button type="button" class="modal-close-btn" id="close-gift-modal" aria-label="Đóng hộp quà">✕</button>
+
+      <div class="modal-ribbon-top">✨ MÓN QUÀ GIÁNG SINH ĐẶC BIỆT ✨</div>
+
+      <div class="modal-couple-portrait">
+        <img id="modal-girlfriend-img" src="" alt="Ảnh người yêu" />
+        <span class="portrait-crown">👑</span>
+      </div>
+
+      <div class="golden-voucher">
+        <div class="voucher-tag">GOLDEN CHRISTMAS TICKET</div>
+        <div class="voucher-emoji" id="modal-voucher-emoji">🎁</div>
+        <h3 class="voucher-title" id="modal-gift-title">Phiếu Đi Ăn Món Em Thích</h3>
+        <p class="voucher-desc" id="modal-gift-detail"></p>
+        <div class="voucher-meta">
+          <span>Dành riêng cho: <strong id="modal-receiver">Em</strong></span>
+          <span>Ký tên: <strong id="modal-sender">Anh ♥</strong></span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-primary-crimson" id="modal-firework-btn">🎆 Bắn thêm pháo hoa!</button>
+        <button type="button" class="btn-soft-cream" id="modal-reroll-btn">🎲 Đổi phiếu quà khác</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL PHÓNG TO ẢNH EM NGƯỜI YÊU ===== -->
+  <div class="modal-backdrop" id="photo-modal" hidden role="dialog" aria-modal="true">
+    <div class="modal-card photo-lightbox-card">
+      <button type="button" class="modal-close-btn" id="close-photo-modal" aria-label="Đóng ảnh">✕</button>
+      <img id="lightbox-img" src="" alt="Ảnh người yêu phóng to" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- ===== THÔNG BÁO TOAST DỄ THƯƠNG ===== -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <!-- ===== THƯ VIỆN ANIMATION TĨNH (CDN) ===== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+  <!-- ===== FILE CẤU HÌNH CONST & LOGIC CHÍNH ===== -->
+  <script src="./config.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

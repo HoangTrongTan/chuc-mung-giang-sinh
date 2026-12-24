@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="winterDusk" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#19343A"/>
+      <stop offset="55%" stop-color="#295252"/>
+      <stop offset="100%" stop-color="#6A483E"/>
+    </linearGradient>
+    <radialGradient id="treeHalo" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FFE49E" stop-opacity="0.65"/>
+      <stop offset="60%" stop-color="#F2B857" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#F2B857" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pineLayer" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2F836A"/>
+      <stop offset="100%" stop-color="#134538"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="600" fill="url(#winterDusk)"/>
+  <rect width="600" height="600" fill="url(#treeHalo)"/>
+
+  <!-- Starry Winter Sky -->
+  <g fill="#FFF5D6" opacity="0.85">
+    <circle cx="92" cy="84" r="3"/>
+    <circle cx="174" cy="56" r="2.5"/>
+    <circle cx="442" cy="72" r="3.5"/>
+    <circle cx="518" cy="116" r="2.8"/>
+    <circle cx="118" cy="184" r="3"/>
+    <circle cx="486" cy="212" r="3.5"/>
+    <path d="M138 118 l3 8 8 3 -8 3 -3 8 -3-8 -8-3 8-3z"/>
+    <path d="M472 146 l3 8 8 3 -8 3 -3 8 -3-8 -8-3 8-3z"/>
+  </g>
+
+  <!-- Glowing Christmas Pine Tree Center -->
+  <g transform="translate(300, 96)">
+    <!-- Trunk -->
+    <rect x="-24" y="316" width="48" height="58" rx="8" fill="#6E4427"/>
+    <!-- Pine Tiers -->
+    <polygon points="0,12 -96,138 96,138" fill="url(#pineLayer)"/>
+    <polygon points="0,84 -128,232 128,232" fill="url(#pineLayer)"/>
+    <polygon points="0,164 -158,332 158,332" fill="url(#pineLayer)"/>
+    <!-- Golden Garland Ribbons -->
+    <path d="M-56 106 Q0 132 58 106 M-84 192 Q0 226 86 192 M-118 286 Q0 326 118 286" stroke="#F8D47C" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.88"/>
+    <!-- Baubles -->
+    <circle cx="-36" cy="118" r="10" fill="#D43528"/>
+    <circle cx="38" cy="108" r="9" fill="#F2C15A"/>
+    <circle cx="-62" cy="206" r="11" fill="#F2C15A"/>
+    <circle cx="14" cy="214" r="11" fill="#D43528"/>
+    <circle cx="68" cy="196" r="10" fill="#FFF3D6"/>
+    <circle cx="-86" cy="296" r="12" fill="#D43528"/>
+    <circle cx="-12" cy="306" r="11" fill="#F2C15A"/>
+    <circle cx="64" cy="294" r="12" fill="#D43528"/>
+    <!-- Glowing Star Topper -->
+    <path d="M0 -24 l8 21 22 2 -17 13 6 22 -19-13 -19 13 6-22 -17-13 22-2z" fill="#FFE696" stroke="#D1952A" stroke-width="2"/>
+  </g>
+
+  <!-- Snowy Ground & Two Cozy Hearts -->
+  <path d="M0 462 Q300 426 600 462 L600 600 L0 600 Z" fill="#F5EDE1"/>
+  <g transform="translate(262, 434)">
+    <path d="M0 8 C0 -8, -22 -14, -28 4 C-34 22, 0 44, 0 44 C0 44, 34 22, 28 4 C22 -14, 0 -8, 0 8 Z" fill="#C92B20"/>
+  </g>
+  <g transform="translate(334, 444) scale(0.84)">
+    <path d="M0 8 C0 -8, -22 -14, -28 4 C-34 22, 0 44, 0 44 C0 44, 34 22, 28 4 C22 -14, 0 -8, 0 8 Z" fill="#E35B4F"/>
+  </g>
+
+  <!-- Subtle Hint Label -->
+  <g transform="translate(300, 542)">
+    <rect x="-188" y="-22" width="376" height="42" rx="21" fill="rgba(155,34,24,0.1)" stroke="rgba(155,34,24,0.32)" stroke-width="1.5"/>
+    <text x="0" y="5" text-anchor="middle" font-family="'Be Vietnam Pro', sans-serif" font-size="16" font-weight="600" fill="#7D231B">Thêm ảnh kỷ niệm trong config.js 💕</text>
+  </g>
+</svg>
