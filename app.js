@@ -28,7 +28,7 @@
     scratchCelebrated: false,
     photoIdx: 0,
     photoLoves: 99,
-    selectedSticker: "❤️",
+    selectedSticker: "⛄",
     santaQuoteIdx: 0,
     wishIdx: 0,
     giftIdx: 0,
@@ -61,7 +61,7 @@
     }, 2900);
   }
 
-  function spawnFloatingEmojis(originElOrPoint, emojis = ["❤️", "✨"], count = 8) {
+  function spawnFloatingEmojis(originElOrPoint, emojis = ["✨", "🎄"], count = 8) {
     let x = window.innerWidth / 2;
     let y = window.innerHeight / 2;
 
@@ -320,9 +320,9 @@
       if (el && val !== undefined && val !== null) el.textContent = val;
     };
 
-    const photos = Array.isArray(GIRLFRIEND_PHOTOS) && GIRLFRIEND_PHOTOS.length > 0
-      ? GIRLFRIEND_PHOTOS
-      : [{ src: "./assets/em-yeu.jpg", caption: "Khoảnh khắc đáng nhớ ✨", date: "Noel 2026", note: "" }];
+    const photos = Array.isArray(PHOTOS) && PHOTOS.length > 0
+      ? PHOTOS
+      : [{ src: "./assets/tam-noel.jpg", caption: "Giáng Sinh an lành ✨", date: "Noel 2026", note: "" }];
 
     const primaryPhoto = photos[0];
 
@@ -358,12 +358,12 @@
     const letterPhoto = $("#letter-photo-img");
     if (letterPhoto) {
       letterPhoto.src = primaryPhoto.src;
-      letterPhoto.onerror = () => { letterPhoto.src = "./assets/em-yeu-1.svg"; };
+      letterPhoto.onerror = () => { letterPhoto.src = "./assets/snowman.svg"; };
     }
     const modalGirlImg = $("#modal-girlfriend-img");
     if (modalGirlImg) {
       modalGirlImg.src = primaryPhoto.src;
-      modalGirlImg.onerror = () => { modalGirlImg.src = "./assets/em-yeu-1.svg"; };
+      modalGirlImg.onerror = () => { modalGirlImg.src = "./assets/snowman.svg"; };
     }
     safeText("#modal-receiver", RECEIVER_NAME);
     safeText("#modal-sender", `${SENDER_NAME} ✨`);
@@ -379,7 +379,7 @@
     const snowmanImg = $("#snowman-img");
     if (snowmanImg) snowmanImg.src = CARD_ARTWORKS.snowman;
 
-    // Card 03: Góc ảnh Polaroid của em
+    // Card 03: Góc ảnh Polaroid mùa đông
     safeText("#gallery-badge", GALLERY_CONFIG.badge);
     safeText("#gallery-title", GALLERY_CONFIG.title);
     safeText("#gallery-subtitle", GALLERY_CONFIG.subtitle);
@@ -937,7 +937,7 @@
   }
 
   // ==========================================================================
-  // 8. THANH TOP BAR — THẢ TIM TOÀN TRANG & NHẠC NOEL
+  // 8. THANH TOP BAR — GỬI LỜI CHÚC & NHẠC NOEL
   // ==========================================================================
   function initTopBarActions() {
     const loveBtn = $("#love-pill-btn");
@@ -1017,12 +1017,12 @@
           .to(letterSheet, { y: 0, scale: 1, rotateX: 0, duration: 0.62, ease: "back.out(1.25)" }, "+=0.02");
       }
 
-      // Tự động bật nhạc nền mượt mà khi mở bức thư lần đầu (nếu em chưa tự tắt nhạc)
+      // Tự động bật nhạc nền mượt mà khi mở bức thư lần đầu (nếu cậu chưa tự tắt nhạc)
       if (!state.isMusicPlaying && !state.userPausedMusic) {
         AudioEngine.startMusic();
       }
 
-      showToast("💌 Bức thư Giáng Sinh đã mở ra gửi tặng em!");
+      showToast("💌 Thiệp Giáng Sinh đã mở ra gửi tặng Tâm!");
     }
 
     function closeEnvelope() {
@@ -1072,10 +1072,10 @@
 
     // CHỨC NĂNG 2: Chạm Tem Thư Bắc Cực -> Đổi bộ sưu tập tem Noel
     const STAMPS = [
-      { icon: "🎄", code: "NOEL 26", msg: "🎄 Tem Cây Thông Bắc Cực: Giáng Sinh vui vẻ nhé!" },
-      { icon: "🦌", code: "RUDOLF", msg: "🦌 Tem Tuần Lộc Mũi Đỏ: Giao lời chúc tốc hành tới em!" },
-      { icon: "⛄", code: "WINTER", msg: "⛄ Tem Người Tuyết Nhỏ: Gửi em thật nhiều hơi ấm mùa đông!" },
-      { icon: "🎁", code: "MERRY", msg: "🎁 Tem Hộp Quà Bắc Cực: Chúc em mùa lễ hội ngập tràn niềm vui!" }
+      { icon: "🎄", code: "NOEL 26", msg: "🎄 Tem Cây Thông Bắc Cực: Chúc Tâm Giáng Sinh vui vẻ nhé!" },
+      { icon: "🦌", code: "RUDOLF", msg: "🦌 Tem Tuần Lộc Mũi Đỏ: Giao lời chúc tốc hành tới cậu!" },
+      { icon: "⛄", code: "WINTER", msg: "⛄ Tem Người Tuyết Nhỏ: Gửi cậu thật nhiều hơi ấm mùa đông!" },
+      { icon: "🎁", code: "MERRY", msg: "🎁 Tem Hộp Quà Bắc Cực: Chúc Tâm mùa lễ hội thật nhiều niềm vui!" }
     ];
 
     function cycleStamp() {
@@ -1113,7 +1113,7 @@
     // CHỨC NĂNG 4: Chạm ảnh Mini Polaroid trên lá thư -> Phóng to ảnh kỷ niệm
     miniPhoto?.addEventListener("click", (e) => {
       e.stopPropagation();
-      const first = GIRLFRIEND_PHOTOS[0];
+      const first = PHOTOS[0];
       if (first) openPhotoLightbox(first.src, first.caption);
       AudioEngine.playSfx("pop");
       spawnFloatingEmojis(miniPhoto, ["✨", "📸"], 8);
@@ -1162,7 +1162,7 @@
       if (state.lanternLit) {
         for (let i = 0; i < 6; i++) setTimeout(spawnFirefly, i * 160);
         state.fireflyInterval = setInterval(spawnFirefly, 460);
-        showToast("🏮 Đã thắp đèn lồng vàng sưởi ấm cho em rồi nhé!");
+        showToast("🏮 Đã thắp đèn lồng vàng sưởi ấm mùa đông cho cậu rồi nhé!");
       } else {
         clearInterval(state.fireflyInterval);
         showToast("🌙 Đèn lồng dịu xuống rồi — chạm lại để thắp sáng nhé!");
@@ -1196,7 +1196,7 @@
       AudioEngine.playSfx("pop");
       spawnFloatingEmojis(hugBtn, ["☕", "🧣", "⛄", "✨"], 10);
 
-      const msgs = SNOWMAN_CONFIG.hugMessages || ["Gửi em thật nhiều hơi ấm mùa đông!"];
+      const msgs = SNOWMAN_CONFIG.hugMessages || ["Gửi cậu thật nhiều hơi ấm mùa đông!"];
       const msg = msgs[(state.hugCount - 1) % msgs.length];
       if (hugCounterText) {
         hugCounterText.textContent = `Đã gửi ${state.hugCount} lời chúc ấm áp tới ${RECEIVER_NAME} ☕✨`;
@@ -1316,7 +1316,7 @@
         state.scratchCelebrated = true;
         AudioEngine.playSfx("wax");
         fireFestiveConfetti({ x: 0.5, y: 0.55 }, 85, 55);
-        showToast("🎄 Em đã mở khóa trọn vẹn lời nhắn bí mật dưới lớp tuyết rồi!");
+        showToast("🎄 Cậu đã mở khóa trọn vẹn lời chúc dưới lớp tuyết rồi!");
       }
     }
 
@@ -1336,9 +1336,9 @@
   // 11. CARD 03 — GÓC ẢNH POLAROID 3D KỶ NIỆM (4+ TƯƠNG TÁC)
   // ==========================================================================
   function renderGalleryPhoto(idx, animate = true) {
-    const photos = Array.isArray(GIRLFRIEND_PHOTOS) && GIRLFRIEND_PHOTOS.length
-      ? GIRLFRIEND_PHOTOS
-      : [{ src: "./assets/em-yeu.jpg", caption: "Khoảnh khắc đáng nhớ ✨", date: "Noel 2026", note: "" }];
+    const photos = Array.isArray(PHOTOS) && PHOTOS.length
+      ? PHOTOS
+      : [{ src: "./assets/tam-noel.jpg", caption: "Giáng Sinh an lành ✨", date: "Noel 2026", note: "" }];
 
     state.photoIdx = ((idx % photos.length) + photos.length) % photos.length;
     const item = photos[state.photoIdx];
@@ -1352,7 +1352,7 @@
     const applyData = () => {
       if (img) {
         img.src = item.src;
-        img.onerror = () => { img.src = "./assets/em-yeu-1.svg"; };
+        img.onerror = () => { img.src = "./assets/snowman.svg"; };
       }
       if (cap) cap.textContent = item.caption || "";
       if (date) date.textContent = item.date || "";
@@ -1408,7 +1408,7 @@
       showToast("✨ Đã làm sạch khung ảnh Polaroid!");
     });
 
-    // Click 1 lần lên ảnh -> dán sticker; Double-click -> thả tim khổng lồ!
+    // Click 1 lần lên ảnh -> dán sticker; Double-click -> tặng sao lấp lánh!
     let lastTap = 0;
     photoWrap?.addEventListener("click", (e) => {
       if (e.target.closest("button")) return;
@@ -1434,7 +1434,7 @@
       AudioEngine.playSfx("pop");
     });
 
-    // CHỨC NĂNG 3: Thả tim & lời khen dễ thương cho khung ảnh
+    // CHỨC NĂNG 3: Tặng sao lấp lánh & lời chúc dễ thương cho khung ảnh
     function triggerPhotoLove() {
       state.photoLoves++;
       if (loveCount) loveCount.textContent = state.photoLoves;
@@ -1444,9 +1444,9 @@
         bigHeart.classList.add("animate");
       }
       AudioEngine.playSfx("pop");
-      spawnFloatingEmojis(loveBtn, ["❤️", "✨", "🌟"], 9);
+      spawnFloatingEmojis(loveBtn, ["⭐", "✨", "🌟"], 9);
 
-      const list = GALLERY_CONFIG.compliments || ["Ảnh chụp siêu chill luôn! ✨"];
+      const list = GALLERY_CONFIG.compliments || ["Chúc Tâm Giáng Sinh vui vẻ nhé! ✨"];
       showToast(list[state.photoLoves % list.length]);
     }
 
@@ -1457,7 +1457,7 @@
 
     // CHỨC NĂNG 4: Lật ảnh Polaroid 3D tiếp theo & Phóng to ảnh
     nextBtn?.addEventListener("click", () => {
-      const photos = Array.isArray(GIRLFRIEND_PHOTOS) ? GIRLFRIEND_PHOTOS : [];
+      const photos = Array.isArray(PHOTOS) ? PHOTOS : [];
       if (photos.length <= 1) {
         // Nếu có 1 ảnh, tạo hiệu ứng lật Polaroid 3D vui mắt + xoay vòng câu caption dễ thương
         const frame = $("#polaroid-frame");
@@ -1480,7 +1480,7 @@
     });
 
     zoomBtn?.addEventListener("click", () => {
-      const photos = GIRLFRIEND_PHOTOS || [];
+      const photos = PHOTOS || [];
       const cur = photos[state.photoIdx];
       if (cur) openPhotoLightbox(cur.src, cur.caption);
     });
@@ -1490,7 +1490,7 @@
   // 12. CARD 04 — ÔNG GIÀ NOEL & TUẦN LỘC MŨI ĐỎ (4+ TƯƠNG TÁC)
   // ==========================================================================
   function renderWish(idx, animate = true) {
-    const wishes = SANTA_CONFIG.wishes || ["Chúc em Giáng Sinh thật hạnh phúc!"];
+    const wishes = SANTA_CONFIG.wishes || ["Chúc Tâm Giáng Sinh thật nhiều niềm vui!"];
     state.wishIdx = ((idx % wishes.length) + wishes.length) % wishes.length;
     const box = $("#wish-card-box");
     const counter = $("#wish-counter");
@@ -1588,7 +1588,7 @@
       }
       bounceElement(santaImg);
       spawnFloatingEmojis(ringBtn, ["🔔", "✨", "⭐", "🎵"], 12);
-      showToast("🔔 Leng keng leng keng! Chuông tuần lộc gọi bình an tới cho em!");
+      showToast("🔔 Leng keng leng keng! Chuông tuần lộc gọi bình an tới cho Tâm!");
     });
 
     // CHỨC NĂNG 4: Đổi điều ước tiếp theo
@@ -1627,7 +1627,7 @@
     const item = gifts[state.giftIdx] || {
       emoji: "🎁",
       title: "Món Quà Giáng Sinh Đặc Biệt",
-      detail: "Gửi tặng em thật nhiều niềm vui và may mắn mùa lễ hội!"
+      detail: "Chúc Tâm thật nhiều niềm vui và may mắn mùa lễ hội!"
     };
     const em = $("#modal-voucher-emoji");
     const title = $("#modal-gift-title");
@@ -1655,7 +1655,7 @@
     bowBtn?.addEventListener("click", () => {
       FxEngine.launchFireworksShow();
       spawnFloatingEmojis(bowBtn, ["🎆", "✨", "🎀", "🎄"], 12);
-      showToast("🎆 Pháo hoa đêm Giáng Sinh rực rỡ gửi tặng em!");
+      showToast("🎆 Pháo hoa đêm Giáng Sinh rực rỡ gửi tặng Tâm!");
     });
 
     // CHỨC NĂNG 2: Ngọn nến Giáng Sinh -> Thổi nến ước nguyện / Thắp lại nến
@@ -1670,7 +1670,7 @@
         if (candleLabel) candleLabel.textContent = "Thắp lại nến";
         AudioEngine.playSfx("whoosh");
         FxEngine.launchShootingStar();
-        showToast("🕯️ Em vừa thổi nến — chúc mọi điều ước tốt lành của em đều thành hiện thực! ✨");
+        showToast("🕯️ Cậu vừa thổi nến — chúc mọi điều ước tốt lành của Tâm đều thành hiện thực! ✨");
       } else {
         if (candleLabel) candleLabel.textContent = "Thổi nến ước";
         AudioEngine.playSfx("sparkle");
@@ -1679,7 +1679,7 @@
       }
     });
 
-    // CHỨC NĂNG 3: Vòng quay Đổi Kèo Vui Giáng Sinh
+    // CHỨC NĂNG 3: Vòng quay Thẻ Chúc May Mắn Giáng Sinh
     function spinGiftRoulette(onDone) {
       const gifts = GIFT_CONFIG.dateGifts || [];
       if (state.isSpinningGift || gifts.length < 2) return;
@@ -1699,7 +1699,7 @@
           rouletteBox?.classList.remove("is-spinning");
           AudioEngine.playSfx("sparkle");
           fireFestiveConfetti({ x: 0.5, y: 0.72 }, 70, 45);
-          showToast(`🎁 Trúng ngay: ${gifts[state.giftIdx].title}!`);
+          showToast(`✨ Rút trúng: ${gifts[state.giftIdx].title}!`);
           if (typeof onDone === "function") onDone();
         }
       }, 95);
