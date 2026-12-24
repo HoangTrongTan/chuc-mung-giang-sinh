@@ -1785,7 +1785,10 @@ body.has-gsap .envelope-magic-glow {
 .polaroid-photo-wrap.filter-hearts .fx-hearts {
   opacity: 1;
   background:
-    radial-gradient(circle at 50% 50%, transparent 45%, rgba(217, 59, 48, 0.28) 100%);
+    radial-gradient(circle at 22% 24%, rgba(255, 236, 168, 0.5), transparent 16%),
+    radial-gradient(circle at 78% 20%, rgba(255, 245, 200, 0.45), transparent 14%),
+    radial-gradient(circle at 65% 74%, rgba(255, 224, 130, 0.42), transparent 18%),
+    radial-gradient(circle at 50% 50%, transparent 45%, rgba(214, 160, 67, 0.24) 100%);
 }
 
 @keyframes photoSnowDrift {

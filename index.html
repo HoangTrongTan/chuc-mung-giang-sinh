@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Thiệp Giáng Sinh Gửi Tặng Em ✨🎄</title>
-  <meta name="description" content="Thiệp Giáng Sinh tương tác 3D lung linh, tuyết rơi và nhiều điều bất ngờ nhỏ xinh gửi tặng người bạn đáng quý." />
+  <title>Thiệp Giáng Sinh Gửi Tâm ✨🎄</title>
+  <meta name="description" content="Thiệp Giáng Sinh tương tác 3D lung linh, tuyết rơi và nhiều lời chúc bình an gửi tặng Tâm." />
 
   <!-- Google Fonts hỗ trợ đầy đủ Tiếng Việt -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -131,9 +131,9 @@
 
   <!-- ===== THANH ĐIỀU KHIỂN NỔI TRÊN CÙNG ===== -->
   <header class="top-bar">
-    <button type="button" class="pill-btn love-pill" id="love-pill-btn" title="Bấm để gửi lời chúc Giáng Sinh vui vẻ!">
-      <span class="pill-heart">✨</span>
-      <span id="top-badge-label">Gửi tặng em</span>
+    <button type="button" class="pill-btn love-pill" id="love-pill-btn" title="Bấm để gửi lời chúc Giáng Sinh vui vẻ tới Tâm!">
+      <span class="pill-heart">🎄</span>
+      <span id="top-badge-label">Gửi tặng Tâm</span>
       <span class="love-badge-count" id="global-love-count" hidden>0</span>
     </button>
 
@@ -169,7 +169,7 @@
     <button class="dot" data-target="card-2" title="02 • Chú Người Tuyết"></button>
     <button class="dot" data-target="card-3" title="03 • Góc Ảnh Mùa Đông"></button>
     <button class="dot" data-target="card-4" title="04 • Ông Già Noel & Tuần Lộc"></button>
-    <button class="dot" data-target="card-5" title="05 • Món Quà Bí Mật"></button>
+    <button class="dot" data-target="card-5" title="05 • Hộp Quà Lời Chúc"></button>
   </nav>
 
   <!-- ===== THẺ AUDIO CHÍNH (ĐỌC TỪ CONST MUSIC_URL TRONG CONFIG.JS) ===== -->
@@ -218,21 +218,21 @@
                   </button>
 
                   <!-- Ảnh kỷ niệm dạng Mini Polaroid kẹp ghim vàng trên góc lá thư -->
-                  <div class="letter-mini-polaroid" id="letter-mini-photo" role="button" tabindex="0" title="Chạm để phóng to ảnh kỷ niệm">
+                  <div class="letter-mini-polaroid" id="letter-mini-photo" role="button" tabindex="0" title="Chạm để phóng to ảnh">
                     <span class="gold-paperclip" aria-hidden="true">📎</span>
-                    <img id="letter-photo-img" src="" alt="Ảnh kỷ niệm mùa đông" />
+                    <img id="letter-photo-img" src="" alt="Ảnh Giáng Sinh của Tâm" />
                     <span class="mini-polaroid-caption">Noel 2026 ✨</span>
                   </div>
 
                   <div class="letter-ornament-top">❄ ✦ 🎄 ✦ ❄</div>
-                  <p class="letter-tag" id="letter-holiday-tag">Đêm Giáng Sinh 2026</p>
-                  <h2 class="letter-greeting" id="letter-greeting">Gửi người bạn nhỏ đáng quý,</h2>
+                  <p class="letter-tag" id="letter-holiday-tag">Giáng Sinh 2026</p>
+                  <h2 class="letter-greeting" id="letter-greeting">Chào Tâm nhé,</h2>
 
                   <div class="letter-body" id="letter-paragraphs"></div>
 
                   <div class="letter-footer-sign">
-                    <span class="letter-closing" id="letter-closing">Chúc em Giáng Sinh thật vui,</span>
-                    <span class="letter-sender" id="letter-sender">Anh ✨</span>
+                    <span class="letter-closing" id="letter-closing">Chúc cậu Giáng Sinh an lành,</span>
+                    <span class="letter-sender" id="letter-sender">Tớ ✨</span>
                   </div>
 
                   <div class="letter-ps-inline" id="letter-ps-inline"></div>
@@ -253,9 +253,9 @@
 
               <!-- Tiêu đề mạ vàng sang trọng trên mặt thư (không bị cắt clip-path) -->
               <div class="env-address-block" id="env-address-block">
-                <span class="env-holiday-mini" id="env-holiday-mini">Đêm Giáng Sinh 2026</span>
-                <h1 class="env-to-title" id="env-to-title">Gửi Em 🎄</h1>
-                <p class="env-to-subtitle" id="env-to-subtitle">Giáng Sinh An Lành & Thật Nhiều Niềm Vui</p>
+                <span class="env-holiday-mini" id="env-holiday-mini">Giáng Sinh 2026</span>
+                <h1 class="env-to-title" id="env-to-title">Thiệp Giáng Sinh Gửi Tâm 🎄</h1>
+                <p class="env-to-subtitle" id="env-to-subtitle">Chúc Cậu Mùa Lễ Hội An Lành & Thật Nhiều Niềm Vui</p>
               </div>
 
               <!-- NẮP PHONG BÌ 3D MỞ LÊN KHI CHẠM CON DẤU SÁP -->
@@ -346,8 +346,8 @@
                 <div class="lantern-warm-halo" aria-hidden="true"></div>
                 <img id="snowman-img" class="card-artwork-img" src="" alt="Chú Người Tuyết Quàng Khăn Đỏ" />
 
-                <!-- CHỨC NĂNG 1: THANH NHIỆT ĐỘ Ủ ẤM BÀN TAY (GÓC TRÊN PHẢI ẢNH) -->
-                <button type="button" class="floating-toy-chip warmth-chip" id="warmth-meter" title="Bấm để ủ ấm cho em!">
+                <!-- CHỨC NĂNG 1: THANH NHIỆT ĐỘ Ủ ẤM (GÓC TRÊN PHẢI ẢNH) -->
+                <button type="button" class="floating-toy-chip warmth-chip" id="warmth-meter" title="Bấm để tăng nhiệt độ sưởi ấm mùa đông!">
                   <span class="warmth-icon" id="warmth-icon">❄️</span>
                   <span id="warmth-temp">14°C</span>
                 </button>
@@ -387,14 +387,14 @@
                 <span class="card-step-num">02 / 05</span>
               </div>
 
-              <h3 class="card-title back-title" id="scratch-title">Lời Nhắn Dưới Lớp Tuyết ❄️</h3>
-              <p class="card-subtitle">Dùng ngón tay hoặc chuột cào nhẹ lớp tuyết trắng bên dưới để đọc lời nhắn bí mật nhé!</p>
+              <h3 class="card-title back-title" id="scratch-title">Lời Chúc Dưới Lớp Tuyết ❄️</h3>
+              <p class="card-subtitle">Cậu dùng ngón tay hoặc chuột cào nhẹ lớp tuyết trắng bên dưới để đọc lời chúc nhé!</p>
 
               <div class="scratch-box" id="scratch-box">
                 <div class="scratch-secret-under">
                   <div class="scratch-heart-emblem">🎄</div>
                   <p class="scratch-secret-text" id="scratch-secret-text"></p>
-                  <span class="scratch-sign" id="scratch-sign">— Từ Anh —</span>
+                  <span class="scratch-sign" id="scratch-sign">— Gửi Tâm —</span>
                 </div>
                 <canvas id="scratch-canvas"></canvas>
                 <div class="scratch-progress-pill" id="scratch-percent">Đã cào 0%</div>
@@ -431,22 +431,22 @@
           </div>
 
           <div class="card-header-row">
-            <span class="card-badge badge-rose" id="gallery-badge">Khoảnh Khắc Đáng Nhớ</span>
+            <span class="card-badge badge-rose" id="gallery-badge">Khoảnh Khắc Mùa Đông</span>
             <span class="card-step-num">03 / 05</span>
           </div>
 
-          <h2 class="card-title" id="gallery-title">Góc Ảnh Xinh Mùa Đông</h2>
+          <h2 class="card-title" id="gallery-title">Góc Ảnh Giáng Sinh Của Tâm</h2>
           <p class="card-subtitle" id="gallery-subtitle"></p>
 
-          <!-- KHUNG POLAROID 3D XẾP CHỒNG + LỚP FILTER + STICKER + THẢ TIM -->
+          <!-- KHUNG POLAROID 3D XẾP CHỒNG + LỚP FILTER + STICKER + TẶNG SAO -->
           <div class="polaroid-deck-stage">
             <div class="polaroid-bg-card card-back-2" aria-hidden="true"></div>
             <div class="polaroid-bg-card card-back-1" aria-hidden="true"></div>
 
-            <!-- CHỨC NĂNG 1: KHUNG ẢNH POLAROID 3D TƯƠNG TÁC (CHẠM ĐÚP THẢ TIM / DÁN STICKER) -->
+            <!-- CHỨC NĂNG 1: KHUNG ẢNH POLAROID 3D TƯƠNG TÁC (CHẠM ĐÚP TẶNG SAO / DÁN STICKER) -->
             <div class="polaroid-frame" id="polaroid-frame">
               <div class="polaroid-photo-wrap filter-snow" id="polaroid-photo-wrap">
-                <img id="gallery-main-img" src="" alt="Ảnh kỷ niệm mùa đông" />
+                <img id="gallery-main-img" src="" alt="Ảnh Giáng Sinh của Tâm" />
 
                 <!-- Các lớp hiệu ứng filter mùa đông live trên ảnh -->
                 <div class="photo-fx-overlay fx-snow" aria-hidden="true"></div>
@@ -456,17 +456,17 @@
                 <!-- Lớp dán sticker tương tác -->
                 <div class="sticker-canvas-layer" id="sticker-layer"></div>
 
-                <!-- Trái tim lớn bật lên khi double-tap hoặc bấm nút tim -->
-                <div class="big-heart-pop" id="big-heart-pop" aria-hidden="true">❤️</div>
+                <!-- Ngôi sao lớn bật lên khi double-tap hoặc bấm nút sao -->
+                <div class="big-heart-pop" id="big-heart-pop" aria-hidden="true">⭐</div>
 
-                <!-- Nút tim nổi trên góc ảnh -->
-                <button type="button" class="photo-love-fab" id="photo-love-btn" title="Thả tim cho bức ảnh xinh!">
-                  <span>❤️</span>
+                <!-- Nút tặng sao lấp lánh trên góc ảnh -->
+                <button type="button" class="photo-love-fab" id="photo-love-btn" title="Tặng sao lấp lánh chúc mừng!">
+                  <span>⭐</span>
                   <span id="photo-love-count">99</span>
                 </button>
 
                 <!-- Chỉ số số ảnh hiện tại -->
-                <span class="photo-index-pill" id="photo-index-pill">1 / 2</span>
+                <span class="photo-index-pill" id="photo-index-pill">1 / 1</span>
               </div>
 
               <div class="polaroid-meta">
@@ -483,14 +483,14 @@
             <span class="toolbar-label">Hiệu ứng:</span>
             <button type="button" class="mini-chip active" data-filter="snow">❄️ Tuyết</button>
             <button type="button" class="mini-chip" data-filter="bokeh">✨ Bokeh</button>
-            <button type="button" class="mini-chip" data-filter="hearts">💕 Tim</button>
+            <button type="button" class="mini-chip" data-filter="hearts">🌟 Ánh sao</button>
             <button type="button" class="mini-chip" data-filter="vintage">🎞️ Cổ điển</button>
           </div>
 
           <!-- CHỨC NĂNG 3: DÁN STICKER GIÁNG SINH LÊN ẢNH -->
           <div class="toy-toolbar sticker-toolbar" role="group" aria-label="Dán sticker lên ảnh">
             <span class="toolbar-label">Dán hình:</span>
-            <button type="button" class="sticker-pick active" data-sticker="❤️">❤️</button>
+            <button type="button" class="sticker-pick active" data-sticker="⛄">⛄</button>
             <button type="button" class="sticker-pick" data-sticker="🎄">🎄</button>
             <button type="button" class="sticker-pick" data-sticker="❄️">❄️</button>
             <button type="button" class="sticker-pick" data-sticker="⭐">⭐</button>
@@ -498,10 +498,10 @@
             <button type="button" class="mini-chip clear-chip" id="clear-stickers-btn" title="Xóa sticker đã dán">↺ Xóa</button>
           </div>
 
-          <!-- CHỨC NĂNG 4: CHUYỂN ẢNH TRONG BỘ SƯU TẬP + PHÓNG TO -->
+          <!-- CHỨC NĂNG 4: ĐỔI CÂU CHÚC TRÊN KHUNG ẢNH + PHÓNG TO -->
           <div class="card-actions row-two">
             <button type="button" class="btn-primary-crimson" id="next-photo-btn">
-              <span>📸 Lật ảnh tiếp</span>
+              <span>✨ Đổi câu chúc</span>
             </button>
             <button type="button" class="btn-soft-cream" id="zoom-photo-btn">
               <span>🔍 Xem ảnh lớn</span>
@@ -598,7 +598,7 @@
             <span class="card-step-num">05 / 05</span>
           </div>
 
-          <h2 class="card-title" id="gift-title">Món Quà Dành Riêng Cho Em</h2>
+          <h2 class="card-title" id="gift-title">Hộp Quà Lời Chúc Gửi Tâm</h2>
           <p class="card-subtitle" id="gift-subtitle"></p>
 
           <!-- Khung ảnh Hộp Quà Lấp Lánh + Nến Ước Nguyện tương tác -->
@@ -619,24 +619,24 @@
 
           <p class="card-desc" id="gift-desc"></p>
 
-          <!-- Hộp hiển thị Vòng Quay Kèo Vui Giáng Sinh -->
+          <!-- Hộp hiển thị Vòng Quay Thẻ Chúc May Mắn Giáng Sinh -->
           <div class="gift-roulette-box" id="gift-roulette-box">
-            <span class="roulette-emoji" id="roulette-emoji">🎁</span>
+            <span class="roulette-emoji" id="roulette-emoji">🍀</span>
             <div class="roulette-info">
-              <strong class="roulette-title" id="roulette-title">Phiếu Kèo Đi Chơi Giáng Sinh</strong>
-              <span class="roulette-sub" id="roulette-sub">Bấm "Đổi kèo vui" để quay chọn bất ngờ nhé!</span>
+              <strong class="roulette-title" id="roulette-title">Thẻ May Mắn Cả Năm</strong>
+              <span class="roulette-sub" id="roulette-sub">Bấm "Quay thẻ chúc khác" để rút lời chúc bất ngờ nhé!</span>
             </div>
           </div>
 
-          <!-- CHỨC NĂNG 3 & 4: MỞ HỘP QUÀ BÍ MẬT + ĐỔI KÈO VUI GIÁNG SINH -->
+          <!-- CHỨC NĂNG 3 & 4: MỞ HỘP QUÀ LỜI CHÚC + QUAY THẺ CHÚC KHÁC -->
           <div class="card-actions">
             <button type="button" class="btn-primary-crimson" id="open-gift-btn">
               <span class="btn-ico">🎁</span>
-              <span>Mở hộp quà bí mật</span>
+              <span>Mở hộp quà lời chúc</span>
             </button>
             <button type="button" class="btn-soft-cream" id="spin-gift-btn">
-              <span class="btn-ico">🎰</span>
-              <span>Đổi kèo vui Giáng Sinh</span>
+              <span class="btn-ico">🎲</span>
+              <span>Quay thẻ chúc khác</span>
             </button>
           </div>
 
@@ -652,27 +652,27 @@
     <div class="modal-card gift-reveal-modal">
       <button type="button" class="modal-close-btn" id="close-gift-modal" aria-label="Đóng hộp quà">✕</button>
 
-      <div class="modal-ribbon-top">✨ MÓN QUÀ GIÁNG SINH ĐẶC BIỆT ✨</div>
+      <div class="modal-ribbon-top">✨ THẺ CHÚC GIÁNG SINH MAY MẮN ✨</div>
 
       <div class="modal-couple-portrait">
-        <img id="modal-girlfriend-img" src="" alt="Ảnh kỷ niệm" />
+        <img id="modal-girlfriend-img" src="" alt="Ảnh Giáng Sinh của Tâm" />
         <span class="portrait-crown">🎄</span>
       </div>
 
       <div class="golden-voucher">
-        <div class="voucher-tag">GOLDEN CHRISTMAS TICKET</div>
-        <div class="voucher-emoji" id="modal-voucher-emoji">🎁</div>
-        <h3 class="voucher-title" id="modal-gift-title">Kèo Đi Ăn Món Em Thích</h3>
+        <div class="voucher-tag">MERRY CHRISTMAS 2026</div>
+        <div class="voucher-emoji" id="modal-voucher-emoji">🍀</div>
+        <h3 class="voucher-title" id="modal-gift-title">Thẻ May Mắn Cả Năm</h3>
         <p class="voucher-desc" id="modal-gift-detail"></p>
         <div class="voucher-meta">
-          <span>Gửi tặng: <strong id="modal-receiver">Em</strong></span>
-          <span>Người gửi: <strong id="modal-sender">Anh ✨</strong></span>
+          <span>Gửi tặng: <strong id="modal-receiver">Tâm</strong></span>
+          <span>Người gửi: <strong id="modal-sender">Tớ ✨</strong></span>
         </div>
       </div>
 
       <div class="modal-actions">
         <button type="button" class="btn-primary-crimson" id="modal-firework-btn">🎆 Bắn thêm pháo hoa!</button>
-        <button type="button" class="btn-soft-cream" id="modal-reroll-btn">🎲 Đổi phiếu kèo khác</button>
+        <button type="button" class="btn-soft-cream" id="modal-reroll-btn">🎲 Rút thẻ chúc khác</button>
       </div>
     </div>
   </div>

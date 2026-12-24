@@ -130,11 +130,27 @@
 
   <!-- MAGICAL FLOATING ITEMS BURSTING OUT OF THE GIFT BOX -->
   <g>
-    <!-- Floating Glossy Crimson Hearts -->
-    <path d="M268 184 C268 172, 248 166, 242 180 C236 196, 268 214, 268 214 C268 214, 300 196, 294 180 C288 166, 268 172, 268 184 Z" fill="#D93125" stroke="#FFF2D6" stroke-width="2"/>
-    <path d="M188 228 C188 220, 174 216, 170 226 C166 237, 188 249, 188 249 C188 249, 210 237, 206 226 C202 216, 188 220, 188 228 Z" fill="#E64A3E" transform="rotate(-16 188 232)"/>
-    <path d="M352 216 C352 208, 339 204, 335 214 C331 224, 352 236, 352 236 C352 236, 373 224, 369 214 C365 204, 352 208, 352 216 Z" fill="#C7251A" transform="rotate(14 352 220)"/>
-    <path d="M236 116 C236 110, 226 108, 223 114 C220 122, 236 131, 236 131 C236 131, 252 122, 249 114 C246 108, 236 110, 236 116 Z" fill="#EA574B"/>
+    <!-- Floating Glossy Festive Baubles & Ornaments (Zero Hearts) -->
+    <g>
+      <circle cx="268" cy="192" r="20" fill="#D93125" stroke="#FFF2D6" stroke-width="2"/>
+      <path d="M250 192 Q268 202 286 192" stroke="#F4D58D" stroke-width="2.5" fill="none"/>
+      <circle cx="261" cy="184" r="4.5" fill="#FFCBC5" opacity="0.55"/>
+      <rect x="262" y="168" width="12" height="6" rx="2" fill="#DCA646"/>
+    </g>
+    <g>
+      <circle cx="188" cy="232" r="14" fill="#1F7A65" stroke="#FFF2D6" stroke-width="1.8"/>
+      <circle cx="184" cy="227" r="3.5" fill="#B9F1E4" opacity="0.55"/>
+      <rect x="184" y="215" width="8" height="4.5" rx="1.5" fill="#DCA646"/>
+    </g>
+    <g>
+      <circle cx="352" cy="220" r="15" fill="#E6A93C" stroke="#FFF8DC" stroke-width="1.8"/>
+      <circle cx="347" cy="214" r="3.5" fill="#FFFDF5" opacity="0.6"/>
+      <rect x="348" y="202" width="8" height="4.5" rx="1.5" fill="#B52217"/>
+    </g>
+    <g>
+      <circle cx="236" cy="122" r="11" fill="#D93125" stroke="#FFF2D6" stroke-width="1.5"/>
+      <circle cx="233" cy="118" r="2.8" fill="#FFD6D1" opacity="0.6"/>
+    </g>
 
     <!-- Floating Miniature Candy Canes -->
     <g transform="translate(194, 146) rotate(-26)">
