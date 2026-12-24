@@ -12,25 +12,26 @@
  */
 
 // 1. LINK NHẠC NỀN (Không hardcode — chỉ cần đổi 2 biến const này)
-const MUSIC_URL = ""; // Ví dụ: "./assets/last-christmas.mp3" hoặc "https://example.com/noel.mp3"
-const MUSIC_TITLE = "Giai Điệu Giáng Sinh An Lành";
+const MUSIC_URL = "./music-background.mp3";
+const MUSIC_TITLE = "Giai Điệu Giáng Sinh Dành Cho Em";
 
 // 2. ẢNH EM NGƯỜI YÊU (Thay bằng đường dẫn file nội bộ hoặc link ảnh của bạn)
 //    - Ảnh đầu tiên [0] cũng tự động được kẹp ghim trên lá thư trang 1 & hộp quà cuối!
 //    - Có thể thêm bao nhiêu ảnh tùy thích vào danh sách dưới đây.
 const GIRLFRIEND_PHOTOS = [
   {
-    src: "./assets/em-yeu-1.svg",
-    caption: "Nụ cười ấm áp nhất đêm Giáng Sinh ✨",
+    src: "./assets/em-yeu.jpg",
+    caption: "Khoảnh khắc đẹp nhất mùa đông của anh ✨",
     date: "24 • 12 • 2026",
-    note: "Chỉ cần nhìn thấy em cười, trời đông lạnh đến mấy lòng anh cũng thấy dịu dàng."
-  },
-  {
-    src: "./assets/em-yeu-2.svg",
-    caption: "Cùng nhau đón thêm thật nhiều mùa Noel nữa nhé 🎄",
-    date: "Mùa Đông Của Hai Đứa",
-    note: "Ông già Noel hỏi anh muốn quà gì — anh chỉ cần em luôn vui vẻ bên anh thôi."
+    note: "Giữa cả bầu trời lấp lánh ánh đèn, trong mắt anh vẫn chỉ có mình em là rạng rỡ nhất."
   }
+  // Muốn thêm ảnh nữa chỉ cần bỏ comment đoạn dưới và đổi tên file:
+  // ,{
+  //   src: "./assets/em-yeu-2.jpg",
+  //   caption: "Cùng nhau đón thêm thật nhiều mùa Noel nữa nhé 🎄",
+  //   date: "Mùa Đông Của Hai Đứa",
+  //   note: "Ông già Noel hỏi anh muốn quà gì — anh chỉ cần em luôn vui vẻ bên anh thôi."
+  // }
 ];
 
 // 3. ẢNH MINH HỌA CÁC THẺ (Có sẵn trong ./assets/, bạn cũng có thể thay nếu muốn)

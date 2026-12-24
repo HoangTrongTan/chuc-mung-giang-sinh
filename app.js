@@ -16,6 +16,7 @@
     snowDensity: VISUAL_SETTINGS?.initialSnowDensity ?? "medium",
     lightsMode: 0, // 0: warm, 1: chase, 2: festive
     isMusicPlaying: false,
+    userPausedMusic: false,
     globalLoves: 0,
     envelopeOpen: false,
     stampIdx: 0,
@@ -290,8 +291,13 @@
     }
 
     function toggleMusic() {
-      if (state.isMusicPlaying) stopMusic();
-      else startMusic();
+      if (state.isMusicPlaying) {
+        state.userPausedMusic = true;
+        stopMusic();
+      } else {
+        state.userPausedMusic = false;
+        startMusic();
+      }
     }
 
     function updateMusicUI(playing) {
@@ -1011,6 +1017,11 @@
           .to(letterSheet, { y: 0, scale: 1, rotateX: 0, duration: 0.62, ease: "back.out(1.25)" }, "+=0.02");
       }
 
+      // Tự động bật nhạc nền mượt mà khi mở bức thư lần đầu (nếu em chưa tự tắt nhạc)
+      if (!state.isMusicPlaying && !state.userPausedMusic) {
+        AudioEngine.startMusic();
+      }
+
       showToast("💌 Bức thư Giáng Sinh đã mở ra dành riêng cho em!");
     }
 
@@ -1446,6 +1457,23 @@
 
     // CHỨC NĂNG 4: Lật ảnh Polaroid 3D tiếp theo & Phóng to ảnh
     nextBtn?.addEventListener("click", () => {
+      const photos = Array.isArray(GIRLFRIEND_PHOTOS) ? GIRLFRIEND_PHOTOS : [];
+      if (photos.length <= 1) {
+        // Nếu có 1 ảnh, tạo hiệu ứng lật Polaroid 3D vui mắt + xoay vòng câu caption ngọt ngào
+        const frame = $("#polaroid-frame");
+        const list = GALLERY_CONFIG.compliments || ["Khoảnh khắc đẹp nhất của anh chỉ có mình em ❤️"];
+        const cap = $("#gallery-caption");
+        frame?.classList.add("is-flipping");
+        setTimeout(() => {
+          state.photoLoves++;
+          if (cap) cap.textContent = list[state.photoLoves % list.length];
+          frame?.classList.remove("is-flipping");
+        }, 220);
+        AudioEngine.playSfx("sparkle");
+        spawnFloatingEmojis(nextBtn, ["❤️", "✨", "📸"], 8);
+        showToast(list[state.photoLoves % list.length]);
+        return;
+      }
       renderGalleryPhoto(state.photoIdx + 1, true);
       if (stickerLayer) stickerLayer.innerHTML = "";
       AudioEngine.playSfx("whoosh");
